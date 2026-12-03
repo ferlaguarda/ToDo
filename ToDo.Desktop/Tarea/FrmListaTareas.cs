@@ -13,6 +13,18 @@ namespace ToDo.Desktop.Tarea
             InitializeComponent();
             _cuentaId = cuentaId;
             CargarTareas();
+            CargarAyudas();
+        }
+
+        private void CargarAyudas()
+        {
+            ttHelp.SetToolTip(btnAdd, "Agregar una nueva tarea");
+            ttHelp.SetToolTip(btnSearch, "Buscar una tarea");
+            ttHelp.SetToolTip(btnInfo, "Ver información de la tarea seleccionada");
+            ttHelp.SetToolTip(btnEdit, "Editar la tarea seleccionada");
+            ttHelp.SetToolTip(btnComment, "Agregar un comentario a la tarea seleccionada");
+            ttHelp.SetToolTip(btnAsign, "Asignar la tarea seleccionada a un usuario");
+            ttHelp.SetToolTip(btnRemove, "Eliminar la tarea seleccionada");
         }
 
         private void DgvListaTareas_SelectionChanged(object sender, EventArgs e)

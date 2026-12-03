@@ -1,4 +1,5 @@
 ﻿using ToDo.Desktop.Tarea;
+using ToDo.Desktop.Users;
 using ToDo.Entities;
 
 namespace ToDo.Desktop
@@ -11,7 +12,16 @@ namespace ToDo.Desktop
         {
             InitializeComponent();
             MiCuenta = cuenta;
+            if(MiCuenta.TipoDeCuenta == Entities.Enumerados.TipoCuenta.Empresa)
+            {
+                equiposToolStripMenuItem.Visible = true;
+            }
+            else
+            {
+                equiposToolStripMenuItem.Visible = false;
+            }
         }
+
         private void Tsmi_MisDatos_Click(object sender, EventArgs e)
         {
 
@@ -29,22 +39,23 @@ namespace ToDo.Desktop
             this.Close();
         }
 
-        private void Tsmi_Nueva_Tarea_Click(object sender, EventArgs e)
-        {
-            Tarea.FrmAltaCuenta frmAlta = new Tarea.FrmAltaCuenta(MiCuenta.Id);
-            //frmAlta.MdiParent = this;
-            DialogResult resultALta = frmAlta.ShowDialog();
-            if(resultALta == DialogResult.OK)
-            {
-                MessageBox.Show($"La tarea fue agregada satisfactoriamente.");
-            }
-        }
-
         private void Tsmi_Ver_Tareas_Click(object sender, EventArgs e)
         {
             FrmListaTareas frmTareas = new FrmListaTareas(MiCuenta.Id);
             frmTareas.MdiParent = this;
             frmTareas.Show();
+        }
+
+        private void usuariosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmUsuarios frmUsuarios = new FrmUsuarios(MiCuenta.Id);
+            frmUsuarios.MdiParent = this;
+            frmUsuarios.Show();
+        }
+
+        private void equiposToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

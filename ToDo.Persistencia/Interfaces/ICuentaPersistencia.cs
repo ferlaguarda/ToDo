@@ -8,5 +8,6 @@ namespace ToDo.Persistencia.Interfaces
 
         int GuardarCuenta(Cuenta cuenta);
 
+        Cuenta? BuscarCuentaPorId(Guid cuentaId);
     }
 }

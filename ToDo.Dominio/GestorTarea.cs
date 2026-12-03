@@ -1,5 +1,7 @@
-﻿using ToDo.Entities;
-using ToDo.Persistencia.Interfaces;
+﻿#region Using
+using ToDo.Entities;
+using ToDo.Persistencia.Interfaces; 
+#endregion
 
 namespace ToDo.Dominio
 {
@@ -9,15 +11,22 @@ namespace ToDo.Dominio
 
         public GestorTarea()
         {
-            _persistenciaTarea = new ToDo.Persistencia.DalArchivos.TareaArchivo();
+            _persistenciaTarea = new Persistencia.DalDataBase.TareaDb();
         }
+
         public int CrearTarea(Tarea tarea)
         {
             if (_persistenciaTarea == null) 
                 throw new InvalidOperationException("Persistencia no inicializada");
-            var tareas = _persistenciaTarea.LeerTareas();
-            int ultimoId = tareas.Any() ? tareas.Max(t => t.Id) : 0;
-            tarea.Id = ultimoId + 1;
+
+            var account = new Persistencia.DalDataBase.CuentaDb()
+                .BuscarCuentaPorId(tarea.IdCuenta);
+            if (account == null)
+                throw new Exception("Cuenta no encontrada");
+
+            if(tarea.Responsable is null)
+                tarea.SetResponsable(account.Owner);
+
             return _persistenciaTarea.CrearTarea(tarea);
         }
 
@@ -26,12 +35,8 @@ namespace ToDo.Dominio
             if (_persistenciaTarea == null)
                 throw new InvalidOperationException("Persistencia no inicializada");
 
-            var todasLasTareas = _persistenciaTarea.LeerTareas();
-            var tareasCuenta = todasLasTareas
-                .Where(t => t.IdCuenta == cuentaId)
-                .ToList();
-            
-            return tareasCuenta;
+            var todasLasTareas = _persistenciaTarea.ObtenerTareasPorCuenta(cuentaId);
+            return todasLasTareas;
         }
 
         public List<Tarea> ObtenerTareasPorUsuario(Guid cuentaId)

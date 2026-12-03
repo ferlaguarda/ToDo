@@ -31,7 +31,6 @@
             menuStrip1 = new MenuStrip();
             usuariosToolStripMenuItem = new ToolStripMenuItem();
             tareasToolStripMenuItem = new ToolStripMenuItem();
-            Tsmi_Nueva_Tarea = new ToolStripMenuItem();
             Tsmi_Ver_Tareas = new ToolStripMenuItem();
             equiposToolStripMenuItem = new ToolStripMenuItem();
             miCuentaToolStripMenuItem = new ToolStripMenuItem();
@@ -56,25 +55,19 @@
             usuariosToolStripMenuItem.Name = "usuariosToolStripMenuItem";
             usuariosToolStripMenuItem.Size = new Size(79, 24);
             usuariosToolStripMenuItem.Text = "&Usuarios";
+            usuariosToolStripMenuItem.Click += usuariosToolStripMenuItem_Click;
             // 
             // tareasToolStripMenuItem
             // 
-            tareasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { Tsmi_Nueva_Tarea, Tsmi_Ver_Tareas });
+            tareasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { Tsmi_Ver_Tareas });
             tareasToolStripMenuItem.Name = "tareasToolStripMenuItem";
             tareasToolStripMenuItem.Size = new Size(64, 24);
             tareasToolStripMenuItem.Text = "&Tareas";
             // 
-            // Tsmi_Nueva_Tarea
-            // 
-            Tsmi_Nueva_Tarea.Name = "Tsmi_Nueva_Tarea";
-            Tsmi_Nueva_Tarea.Size = new Size(154, 26);
-            Tsmi_Nueva_Tarea.Text = "Nueva";
-            Tsmi_Nueva_Tarea.Click += Tsmi_Nueva_Tarea_Click;
-            // 
             // Tsmi_Ver_Tareas
             // 
             Tsmi_Ver_Tareas.Name = "Tsmi_Ver_Tareas";
-            Tsmi_Ver_Tareas.Size = new Size(154, 26);
+            Tsmi_Ver_Tareas.Size = new Size(224, 26);
             Tsmi_Ver_Tareas.Text = "Ver todas";
             Tsmi_Ver_Tareas.Click += Tsmi_Ver_Tareas_Click;
             // 
@@ -83,6 +76,7 @@
             equiposToolStripMenuItem.Name = "equiposToolStripMenuItem";
             equiposToolStripMenuItem.Size = new Size(76, 24);
             equiposToolStripMenuItem.Text = "&Equipos";
+            equiposToolStripMenuItem.Click += equiposToolStripMenuItem_Click;
             // 
             // miCuentaToolStripMenuItem
             // 
@@ -140,7 +134,6 @@
         private ToolStripMenuItem Tsmi_MisDatos;
         private ToolStripMenuItem Tsmi_Logout;
         private ToolStripMenuItem Tsmi_Cerrar;
-        private ToolStripMenuItem Tsmi_Nueva_Tarea;
         private ToolStripMenuItem Tsmi_Ver_Tareas;
     }
 }

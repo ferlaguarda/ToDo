@@ -7,7 +7,20 @@ namespace ToDo.Persistencia.DalArchivos
     {
         private string _filePath = 
             Path.Combine(Constantes.CARPETA_ARCHIVOS, $"{Constantes.ARCHIVO_CUENTAS}.json");
-        
+
+        public Cuenta? BuscarCuentaPorId(Guid cuentaId)
+        {
+            List<Cuenta> cuentas = LeerCuentas();
+            foreach (var cuenta in cuentas)
+            {
+                if (cuenta.Id == cuentaId)
+                {
+                    return cuenta;
+                }
+            }
+            return null;
+        }
+
         public Cuenta? BuscarCuentaPorOwner(string ownerEmail)
         {
             List<Cuenta> cuentas = LeerCuentas();

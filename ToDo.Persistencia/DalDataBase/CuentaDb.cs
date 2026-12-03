@@ -9,6 +9,39 @@ namespace ToDo.Persistencia.DalDataBase
 {
     public class CuentaDb : ICuentaPersistencia
     {
+        public Cuenta? BuscarCuentaPorId(Guid cuentaId)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "SELECT c.Id, u.Name, u.Email, u.Password, c.AccountTypeId, u.Id " +
+                    "FROM Cuenta c JOIN Usuario u ON c.OwnerId = u.Id " +
+                    "WHERE c.Id = @CuentaId";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@CuentaId", cuentaId);
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    var cuenta = new Cuenta(reader.GetGuid(0), reader.GetString(1), 
+                        reader.GetString(2), reader.GetString(3), (TipoCuenta)reader.GetInt16(4));
+                    cuenta.Owner.Id = reader.GetInt32(5);
+                    return cuenta;
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al buscar la cuenta por ID: {ex.Message}");
+                return null;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+
         public Cuenta? BuscarCuentaPorOwner(string ownerEmail)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);

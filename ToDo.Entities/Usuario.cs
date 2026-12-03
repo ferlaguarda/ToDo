@@ -16,6 +16,10 @@
             Tareas = [];
         }
 
+        public Usuario()
+        {
+        }
+
         public bool IsValid()
         {
             if (string.IsNullOrEmpty(Nombre))

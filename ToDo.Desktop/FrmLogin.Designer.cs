@@ -73,7 +73,7 @@
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(332, 27);
             txtEmail.TabIndex = 0;
-            txtEmail.Text = "la_mezcla@gmail.com";
+            txtEmail.Text = "juan_p@gmail.com";
             // 
             // txtPassword
             // 

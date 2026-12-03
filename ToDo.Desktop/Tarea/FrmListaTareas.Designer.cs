@@ -46,6 +46,7 @@
             btnInfo = new Button();
             btnSearch = new Button();
             btnAdd = new Button();
+            ttHelp = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)dgvListaTareas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)tareaBindingSource).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -245,6 +246,10 @@
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += BtnAdd_Click;
             // 
+            // ttHelp
+            // 
+            ttHelp.IsBalloon = true;
+            // 
             // FrmListaTareas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -283,5 +288,6 @@
         private DataGridViewTextBoxColumn estadoTareaDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn prioridadTareaDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn responsableDataGridViewTextBoxColumn;
+        private ToolTip ttHelp;
     }
 }

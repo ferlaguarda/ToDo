@@ -27,5 +27,10 @@ namespace ToDo.Dominio
             return usuario;
         }
 
+        public List<Usuario> ObtenerUsuariosPorCuenta(Guid cuentaId)
+        {
+            return _persistenciaUsuario?.ObtenerUsuariosPorCuenta(cuentaId) ?? new List<Usuario>();
+        }
+
     }
 }
