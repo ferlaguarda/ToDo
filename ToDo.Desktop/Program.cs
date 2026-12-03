@@ -1,3 +1,6 @@
+using Microsoft.Extensions.Configuration;
+using ToDo.Entities;
+
 namespace ToDo.Desktop
 {
     internal static class Program
@@ -8,8 +11,14 @@ namespace ToDo.Desktop
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
+            DbConfiguration.CadenaConexion = 
+                configuration.GetConnectionString("ToDoConnection")
+                ?? throw new InvalidOperationException("La cadena de conexión no se encuentra en el archivo de configuración.");
             ApplicationConfiguration.Initialize();
             Application.Run(new FrmLogin());
         }
